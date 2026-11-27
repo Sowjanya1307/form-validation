@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+        }
+
+        form {
+            width: 320px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 95%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 10px;
+            width: 100%;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #message {
+            text-align: center;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <form id="myForm">
+        <h2>Registration Form</h2>
+
+        <input type="text" id="name" placeholder="Enter Name">
+        <input type="email" id="email" placeholder="Enter Email">
+        <input type="password" id="password" placeholder="Enter Password">
+
+        <button type="submit">Submit</button>
+
+        <p id="message"></p>
+    </form>
+
+    <script>
+        document.getElementById("myForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value;
+            let message = document.getElementById("message");
+
+            if (name === "" || email === "" || password === "") {
+                message.style.color = "red";
+                message.innerHTML = "All fields are required!";
+            }
+            else if (password.length < 6) {
+                message.style.color = "red";
+                message.innerHTML = "Password must contain at least 6 characters!";
+            }
+            else {
+                message.style.color = "green";
+                message.innerHTML = "Form submitted successfully!";
+            }
+        });
+    </script>
+
+</body>
+</html>
